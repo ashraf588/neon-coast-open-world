@@ -1,0 +1,22 @@
+
+name: Neon Coast Game Test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.3
+
+    steps:
+      - name: Get game files
+        uses: actions/checkout@v4
+
+      - name: Check Godot project
+        run: godot --headless --editor --path . --quit
+
+      - name: Run game test
+        run: godot --headless --path . --quit-after 10
